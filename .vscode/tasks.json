@@ -1,0 +1,38 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Compile Raylib",
+            "type": "shell",
+            "command": "C:/msys64/ucrt64/bin/gcc.exe",
+            "args": [
+                "src/*.c",
+                "-o",
+                "LostInMaze.exe",
+                "-Iinclude",
+                "-IC:/raylib/include",
+                "-LC:/raylib/lib",
+                "-lraylib",
+                "-lopengl32",
+                "-lgdi32",
+                "-lwinmm"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/Lost in maze ultimate final"
+            }
+        },
+        {
+            "label": "Build and Run Raylib",
+            "type": "shell",
+            "command": ".\\LostInMaze.exe",
+            "dependsOn": "Compile Raylib",
+            "options": {
+                "cwd": "${workspaceFolder}/Lost in maze ultimate final"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}
